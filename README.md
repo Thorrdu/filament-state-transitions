@@ -5,6 +5,12 @@
 
 **State workflows for Filament v4 and v5.** Turn a status column — a **native PHP enum** or a **spatie/laravel-model-states** state — into colored badges, list tabs with counts, filters, and a **"Change status" action that only offers the transitions allowed** from the current state, guarded by your policies.
 
+![State tabs with counts, colored badges and the Change status action](https://raw.githubusercontent.com/Thorrdu/filament-state-transitions/main/art/cover.jpg)
+
+Only the transitions allowed from the current state are offered — here, an expense awaiting approval can only be approved or rejected:
+
+![Transition modal offering only the allowed next states](https://raw.githubusercontent.com/Thorrdu/filament-state-transitions/main/art/transition-modal.png)
+
 ```php
 StateColumn::make('status');           // colored badge
 StateSelectFilter::make('status');     // filter by state
