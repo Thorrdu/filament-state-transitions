@@ -190,7 +190,7 @@ Transitioner::transition($order, 'status', 'approved', ['comment' => 'OK']);
 
 ## Pro version
 
-A **Pro** version is in preparation. It adds a transition history timeline, **approval steps** (N approvers, an "Awaiting my approval" inbox, notifications), multi-step transition forms, and a state diagram.
+A **Pro** version is in preparation: transition history timeline, **approval steps** (N approvers, an "Awaiting my approval" inbox, notifications), multi-step transition forms, and a state diagram. [Tell us which feature you need first](https://github.com/Thorrdu/filament-state-transitions/discussions/1).
 
 ## Testing
 
