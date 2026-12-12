@@ -15,7 +15,7 @@ use Thorrdu\FilamentStateTransitions\Tests\Fixtures\States\Paid;
 use Thorrdu\FilamentStateTransitions\Tests\Fixtures\States\Pending;
 use Thorrdu\FilamentStateTransitions\Transitioner;
 
-use function Pest\Livewire\livewire;
+use Livewire\Livewire;
 
 function user(string $name = 'clerk'): User
 {
@@ -49,7 +49,7 @@ it('reads spatie states, their morph names, colors and allowed transitions', fun
         ->and($d->keyOf($invoice->state))->toBe('pending')
         ->and($d->color('paid'))->toBe('success')
         ->and($d->allowedTargets($invoice, 'state'))->toBe(['paid']); // ToCancelled needs a constructor arg
-});
+})->skip(! class_exists(Spatie\ModelStates\State::class), 'spatie/laravel-model-states not installed');
 
 it('rejects attributes that are not cast to a state type', function () {
     States::driver(Order::class, 'id');
@@ -74,7 +74,7 @@ it('transitions a spatie state', function () {
     $invoice = Invoice::create(['state' => Pending::class]);
     Transitioner::transition($invoice, 'state', 'paid');
     expect($invoice->fresh()->state)->toBeInstanceOf(Paid::class);
-});
+})->skip(! class_exists(Spatie\ModelStates\State::class), 'spatie/laravel-model-states not installed');
 
 it('refuses transitions not allowed by the rules', function () {
     $order = Order::create(['status' => OrderStatus::Draft]);
@@ -122,7 +122,7 @@ it('renders the state badge and filters by state', function () {
     $draft = Order::create(['status' => OrderStatus::Draft]);
     $paid = Order::create(['status' => OrderStatus::Paid]);
 
-    livewire(OrdersTable::class)
+    Livewire::test(OrdersTable::class)
         ->assertCanSeeTableRecords([$draft, $paid])
         ->assertTableColumnFormattedStateSet('status', 'Draft', $draft)
         ->filterTable('status', 'paid')
@@ -134,7 +134,7 @@ it('runs the transition action from a table row', function () {
     $this->actingAs(user());
     $order = Order::create(['status' => OrderStatus::Draft]);
 
-    livewire(OrdersTable::class)
+    Livewire::test(OrdersTable::class)
         ->callAction(TestAction::make('transitionState')->table($order), ['to' => 'submitted', 'comment' => 'ok'])
         ->assertHasNoFormErrors()
         ->assertNotified('Status changed to Submitted.');
@@ -146,14 +146,14 @@ it('hides the row action when no transition is available', function () {
     $this->actingAs(user());
     $paid = Order::create(['status' => OrderStatus::Paid]);
 
-    livewire(OrdersTable::class)->assertActionHidden(TestAction::make('transitionState')->table($paid));
+    Livewire::test(OrdersTable::class)->assertActionHidden(TestAction::make('transitionState')->table($paid));
 });
 
 it('does not offer a target forbidden by the policy', function () {
     $this->actingAs(user('clerk'));
     $order = Order::create(['status' => OrderStatus::Submitted]);
 
-    livewire(OrdersTable::class)
+    Livewire::test(OrdersTable::class)
         ->callAction(TestAction::make('transitionState')->table($order), ['to' => 'approved'])
         ->assertHasFormErrors(['to']);
 
@@ -166,7 +166,7 @@ it('bulk-transitions selected records and skips the ones not allowed', function 
     $b = Order::create(['status' => OrderStatus::Draft]);
     $c = Order::create(['status' => OrderStatus::Paid]);
 
-    livewire(OrdersTable::class)
+    Livewire::test(OrdersTable::class)
         ->selectTableRecords([$a, $b, $c])
         ->callAction(TestAction::make('transitionStateBulk')->table()->bulk(), ['to' => 'submitted'])
         ->assertNotified('2 record(s) updated, 1 skipped (transition not allowed).');
@@ -232,4 +232,4 @@ it('keeps unsaved changes to other attributes on the record', function () {
 it('cannot run a spatie transition that requires arguments', function () {
     $invoice = Invoice::create(['state' => Pending::class]);
     Transitioner::transition($invoice, 'state', 'cancelled');
-})->throws(TransitionNotAllowed::class);
+})->skip(! class_exists(Spatie\ModelStates\State::class), 'spatie/laravel-model-states not installed')->throws(TransitionNotAllowed::class);
