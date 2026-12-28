@@ -199,7 +199,7 @@ composer install
 vendor/bin/pest
 ```
 
-The CI runs the suite on PHP 8.2 to 8.4, Filament 4 and 5, and Laravel 12 and 13.
+The CI runs the suite on PHP 8.3 and 8.4, Filament 4 and 5, and Laravel 12 and 13.
 
 ## License
 
