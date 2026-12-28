@@ -34,7 +34,7 @@ StateTabs::make($query);               // one list tab per state, with counts
 composer require thorrdu/filament-state-transitions
 ```
 
-Requires PHP 8.2+, Laravel 12 or 13 and Filament 4 or 5. No migration, no config.
+Requires PHP 8.3+, Laravel 12 or 13 and Filament 4 or 5. No migration, no config.
 
 ## 1. Define your states
 
